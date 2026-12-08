@@ -163,7 +163,7 @@
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Приём оплаты: ссылка ЮKassa (приоритет) или кошелёк ЮMoney, и цена Pro.
+// Приём оплаты: ссылка ЮKassa (приоритет) или платёжная ссылка-резерв, и цена Pro.
 // Пока не задано ни то, ни другое — кнопка неактивна, деньги уйти не могут.
 const PRO = { payUrl: "", wallet: "", sum: 490, label: "pro" };
 (function () {
