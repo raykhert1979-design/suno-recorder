@@ -175,7 +175,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // Приём оплаты: ссылка ЮKassa (приоритет) или платёжная ссылка-резерв, и цена Pro.
 // Пока не задано ни то, ни другое — кнопка неактивна, деньги уйти не могут.
-const PRO = { payUrl: "", payUrlPack: "", wallet: "", sum: 490, sumPack: 50 };
+const PRO = { payUrl: "https://yookassa.ru/my/i/axhm3krqb2sr/l", payUrlPack: "https://yookassa.ru/my/i/axhq8QYrzpEj/l", wallet: "", sum: 490, sumPack: 50 };
 (function () {
   function wire(id, url, sum, label) {
     const btn = document.getElementById(id);
