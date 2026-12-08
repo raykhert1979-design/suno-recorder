@@ -103,6 +103,29 @@
     </div>
   </section>
 
+  <section id="pro">
+    <div class="wrap">
+      <h2>Pro</h2>
+      <p class="sub">Всё из бесплатной версии плюс пакетный режим — для тех, кто забирает библиотеку целиком.</p>
+      <div class="pro">
+        <div class="pro-card">
+          <ul class="pro-list">
+            <li><b>Пакетная запись.</b> Список ссылок → папка с готовыми файлами, без ручного запуска каждого трека.</li>
+            <li><b>Теги и обложки в пачке.</b> Название, исполнитель, жанр, год и картинка — у всех файлов сразу.</li>
+            <li><b>Обновления и поддержка.</b> Новые версии и ответ в течение суток.</li>
+            <li><b>Один платёж.</b> Без подписки и без привязки карты.</li>
+          </ul>
+        </div>
+        <div class="pro-card price">
+          <div class="amount">490 ₽</div>
+          <div class="muted">разово, навсегда</div>
+          <a class="btn buy" id="buy-pro" href="#" aria-disabled="true">Купить Pro</a>
+          <div class="note">Оплата картой или через СБП. Чек самозанятого приходит на почту.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <h2>Вопросы</h2>
@@ -135,6 +158,28 @@
   </div>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Приём оплаты: кошелёк ЮMoney и цена Pro.
+// Пока кошелёк не указан — кнопка неактивна, деньги уйти не могут.
+const PRO = { wallet: "", sum: 490, label: "pro" };
+(function () {
+  const btn = document.getElementById('buy-pro');
+  if (!btn) return;
+  if (!PRO.wallet) return;
+  const q = new URLSearchParams({
+    receiver: PRO.wallet,
+    "quickpay-form": "button",
+    targets: "Suno Recorder Pro",
+    paymentType: "AC",
+    sum: String(PRO.sum),
+    label: PRO.label,
+    successURL: "https://save-suno.ru/spasibo.html"
+  });
+  btn.href = "https://yoomoney.ru/quickpay/confirm?" + q.toString();
+  btn.removeAttribute('aria-disabled');
+})();
+</script>
 </body>
 </html>
