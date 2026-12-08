@@ -120,7 +120,8 @@
           <div class="amount">490 ₽</div>
           <div class="muted">разово, навсегда</div>
           <a class="btn buy" id="buy-pro" href="#" aria-disabled="true">Купить Pro</a>
-          <div class="note">Оплата картой или через СБП. Чек самозанятого приходит на почту.</div>
+          <div class="note">Оплата картой или через СБП. Чек самозанятого приходит на почту.
+          <a href="payment.html">Условия оплаты и получения</a></div>
         </div>
       </div>
     </div>
@@ -154,19 +155,24 @@
   <div class="wrap row">
     <div>© <span id="year">2026</span> Suno Recorder. Проект не связан с Suno Inc.
       Suno — торговая марка Suno Inc.</div>
-    <div><a href="privacy.html">Политика конфиденциальности</a></div>
+    <div><a href="payment.html">Оплата и получение</a> · <a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Приём оплаты: кошелёк ЮMoney и цена Pro.
-// Пока кошелёк не указан — кнопка неактивна, деньги уйти не могут.
-const PRO = { wallet: "", sum: 490, label: "pro" };
+// Приём оплаты: ссылка ЮKassa (приоритет) или кошелёк ЮMoney, и цена Pro.
+// Пока не задано ни то, ни другое — кнопка неактивна, деньги уйти не могут.
+const PRO = { payUrl: "", wallet: "", sum: 490, label: "pro" };
 (function () {
   const btn = document.getElementById('buy-pro');
   if (!btn) return;
+  if (PRO.payUrl) {
+    btn.href = PRO.payUrl;
+    btn.removeAttribute('aria-disabled');
+    return;
+  }
   if (!PRO.wallet) return;
   const q = new URLSearchParams({
     receiver: PRO.wallet,
