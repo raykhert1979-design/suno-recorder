@@ -105,21 +105,31 @@
 
   <section id="pro">
     <div class="wrap">
-      <h2>Pro</h2>
-      <p class="sub">Всё из бесплатной версии плюс пакетный режим — для тех, кто забирает библиотеку целиком.</p>
+      <h2>Сколько записей бесплатно</h2>
+      <p class="sub">Виджет ставится без регистрации: <b>2 полные записи сразу</b>. Дальше он
+      записывает по 20 секунд — чтобы было слышно, что за трек, но не хватало на полноценное
+      скачивание. Снимаете блокировку — и записываете сколько нужно.</p>
       <div class="pro">
         <div class="pro-card">
           <ul class="pro-list">
-            <li><b>Пакетная запись.</b> Список ссылок → папка с готовыми файлами, без ручного запуска каждого трека.</li>
-            <li><b>Теги и обложки в пачке.</b> Название, исполнитель, жанр, год и картинка — у всех файлов сразу.</li>
+            <li><b>Без ограничений по количеству.</b> Редакция, каталог, сравнение версий — пишите
+            столько треков, сколько нужно, без счётчика и подписки.</li>
+            <li><b>Полные треки, а не демо.</b> Никаких 20-секундных обрезков: файл целиком,
+            с тегами и обложкой.</li>
+            <li><b>Глубокий разбор материала.</b> Скачивайте один и тот же трек версиями, слушайте
+            разницу, собирайте референсы для монтажа и анализа.</li>
+            <li><b>Пакетная запись.</b> Список ссылок → папка с готовыми файлами.</li>
             <li><b>Обновления и поддержка.</b> Новые версии и ответ в течение суток.</li>
-            <li><b>Один платёж.</b> Без подписки и без привязки карты.</li>
           </ul>
         </div>
         <div class="pro-card price">
           <div class="amount">490 ₽</div>
-          <div class="muted">разово, навсегда</div>
-          <a class="btn buy" id="buy-pro" href="#" aria-disabled="true">Купить Pro</a>
+          <div class="muted">снять блокировку навсегда</div>
+          <a class="btn buy" id="buy-pro" href="#" aria-disabled="true">Разблокировать</a>
+          <div class="muted" style="margin-top:14px">Или понемногу:</div>
+          <div class="amount" style="font-size:26px">50 ₽</div>
+          <div class="muted">ещё 2 полные записи</div>
+          <a class="btn" id="buy-pack" href="#" aria-disabled="true">Взять 2 записи</a>
           <div class="note">Оплата картой или через СБП. Чек по НПД — по номеру платежа.
           Возврат, если файл не запускается. <a href="payment.html">Условия оплаты и получения</a></div>
         </div>
@@ -165,27 +175,31 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // Приём оплаты: ссылка ЮKassa (приоритет) или платёжная ссылка-резерв, и цена Pro.
 // Пока не задано ни то, ни другое — кнопка неактивна, деньги уйти не могут.
-const PRO = { payUrl: "", wallet: "", sum: 490, label: "pro" };
+const PRO = { payUrl: "", payUrlPack: "", wallet: "", sum: 490, sumPack: 50 };
 (function () {
-  const btn = document.getElementById('buy-pro');
-  if (!btn) return;
-  if (PRO.payUrl) {
-    btn.href = PRO.payUrl;
+  function wire(id, url, sum, label) {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    if (url) {
+      btn.href = url;
+      btn.removeAttribute('aria-disabled');
+      return;
+    }
+    if (!PRO.wallet) return;
+    const q = new URLSearchParams({
+      receiver: PRO.wallet,
+      "quickpay-form": "button",
+      targets: "Suno Recorder",
+      paymentType: "AC",
+      sum: String(sum),
+      label: label,
+      successURL: "https://save-suno.ru/spasibo.html"
+    });
+    btn.href = "https://yoomoney.ru/quickpay/confirm?" + q.toString();
     btn.removeAttribute('aria-disabled');
-    return;
   }
-  if (!PRO.wallet) return;
-  const q = new URLSearchParams({
-    receiver: PRO.wallet,
-    "quickpay-form": "button",
-    targets: "Suno Recorder Pro",
-    paymentType: "AC",
-    sum: String(PRO.sum),
-    label: PRO.label,
-    successURL: "https://save-suno.ru/spasibo.html"
-  });
-  btn.href = "https://yoomoney.ru/quickpay/confirm?" + q.toString();
-  btn.removeAttribute('aria-disabled');
+  wire('buy-pro', PRO.payUrl, PRO.sum, "pro");
+  wire('buy-pack', PRO.payUrlPack, PRO.sumPack, "pack2");
 })();
 </script>
 </body>
