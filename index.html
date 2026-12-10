@@ -203,6 +203,9 @@ const PRO = { payUrl: "https://yookassa.ru/my/i/axhm3krqb2sr/l", payUrlPack: "ht
     if (url) {
       btn.href = url;
       btn.removeAttribute('aria-disabled');
+      btn.addEventListener('click', function () {
+        try { window.ym && ym(115004114, 'reachGoal', 'pay'); } catch (e) {}
+      });
       return;
     }
     if (!PRO.wallet) return;
